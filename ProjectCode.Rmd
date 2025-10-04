@@ -1,0 +1,480 @@
+---
+title: "Project Code"
+author: "Kira Chung"
+date: "2025-04-06"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Setup
+```{r, eval=FALSE}
+## SETUP: loading dependencies, creating subsets for tours and albums
+library("dplyr")
+library("ggplot2")
+library("tidyr")
+library("taylor")
+library("patchwork")
+library("treemapify")
+library("scales")
+library("tidytext")
+library("taylor")
+library("plotly")
+
+taylorsongs<-read.csv("taylorsongs.csv", header = TRUE)
+
+taylorsongs<-taylorsongs %>% 
+  left_join(taylor_album_songs[,c("track_name","lyrics")], by="track_name")
+
+taylorsongs$album_name<-factor(taylorsongs$album_name, 
+                               levels=c("Taylor Swift","Fearless","Speak Now",
+                                        "Red","1989","reputation",
+                                        "Lover","folklore","evermore",
+                                        "Midnights","POETS"))
+
+albumcolors<- c("Taylor Swift"="#449e48", "Fearless"="#efc180",
+                "Speak Now"="#a7a", "Red"="#8e1600", "1989"="#a5c5e8",
+                "reputation"="#181818", "Lover"="#ff69b4", "folklore"="#767676",
+                "evermore"="#c5ac90", "Midnights"="#242e47",
+                "POETS"="#b2b9b1")
+
+fearlesstour<-taylorsongs[taylorsongs[,"fearlesstour"]==TRUE,]
+redtour<-taylorsongs[taylorsongs[,"redtour"]==TRUE,]
+speaknowtour<-taylorsongs[taylorsongs[,"speaknowtour"]==TRUE,]
+X1989tour<-taylorsongs[taylorsongs[,"X1989tour"]==TRUE,]
+reptour<-taylorsongs[taylorsongs[,"reptour"]==TRUE,]
+erastour<-taylorsongs[taylorsongs[,"erastour"]==TRUE,]
+
+tayloralbum<-taylorsongs[taylorsongs[,"album_name"]=="Taylor Swift",]
+fearlessalbum<-taylorsongs[taylorsongs[,"album_name"]=="Fearless",]
+speaknowalbum<-taylorsongs[taylorsongs[,"album_name"]=="Speak Now",]
+redalbum<-taylorsongs[taylorsongs[,"album_name"]=="Red",]
+X1989album<-taylorsongs[taylorsongs[,"album_name"]=="1989",]
+repalbum<-taylorsongs[taylorsongs[,"album_name"]=="reputation",]
+loveralbum<-taylorsongs[taylorsongs[,"album_name"]=="Lover",]
+folklorealbum<-taylorsongs[taylorsongs[,"album_name"]=="folklore",]
+evermorealbum<-taylorsongs[taylorsongs[,"album_name"]=="evermore",]
+midnightsalbum<-taylorsongs[taylorsongs[,"album_name"]=="Midnights",]
+poetsalbum<-taylorsongs[taylorsongs[,"album_name"]=="POETS",]
+```
+
+
+# PART I: SONG GROWTH / EXPERIMENTATION
+## 1. Heatmap of Song Count by Key and Album
+```{r, fig.height=8, eval=FALSE}
+#PLOTLY
+widedf<-taylorsongs %>% 
+  select(album_name, key_name) %>% 
+  group_by(album_name,key_name) %>% 
+  summarize(count=n()) %>% 
+  pivot_wider(names_from = key_name, values_from = count) %>% 
+  ungroup %>% 
+  select(-album_name)
+
+widedf[is.na(widedf)] <- 0
+taylormatrix<-t(data.matrix(widedf))
+colnames(taylormatrix)<- c("Taylor Swift","Fearless","Speak Now",
+                           "Red","1989","reputation","Lover",
+                           "folklore","evermore","Midnights","POETS")
+
+plot_ly(
+    x = colnames(taylormatrix), y = rownames(taylormatrix),
+    z = taylormatrix, type = "heatmap",
+    colorscale=list(list(0,"#ffffff"),list(1, "#006396")),
+    colorbar=list(title='Count of Songs')) %>% 
+  hide_colorbar() %>% 
+  layout(title = "Taylor Swift's Songs are Written in a Wide Range of Keys",
+         xaxis = list(title = 'Album'), 
+         yaxis = list(title = 'Key Name')) %>% 
+  add_trace(
+    hovertemplate = paste('<i><b>Album</b></i>: %{x}',
+                        '<br><b>Key</b>: %{y}',
+                        '<br><b>Count</b>: %{z}'))
+```
+
+
+## 2. Shiny App: Histogram of Length of Songs by Album 
+
+This code was created in a separate r script.
+```{r, eval=FALSE}
+library("tidyverse")
+library("taylor")
+library("tidytext")
+
+ui <- fluidPage(
+  sidebarLayout(
+    sidebarPanel(
+      fluidPage(
+        fluidRow(
+          column(6,radioButtons("album1", "Album 1", 
+                         c("Taylor Swift","Fearless","Speak Now","Red",
+                           "1989","reputation","Lover","folklore","evermore",
+                           "Midnights","POETS"))), 
+          column(6, radioButtons("album2", "Album 2", 
+                   c("Taylor Swift","Fearless","Speak Now","Red",
+                     "1989","reputation","Lover","folklore","evermore",
+                     "Midnights","POETS"))), 
+          column(12, 
+                 sliderInput("bins","Number of Bins",
+                             min=3, max=15, value=10)),
+          column(12,
+                 radioButtons("variable","Measure", 
+                              c("Duration","Words")))
+    ))),
+    mainPanel(
+      textOutput("text"),
+      plotOutput("plot")
+    )
+  )
+)
+
+server <- function(input, output) {
+  output$plot <- renderPlot({
+    taylorsongs<-read.csv("taylorsongs.csv")
+    taylorsongs<-taylorsongs %>% 
+      left_join(taylor_album_songs[,c("track_name","lyrics")], by="track_name")
+    taylorwords<-taylorsongs %>% #total words per song, not unique words
+      select(album_name, track_name, lyrics) %>% 
+      unnest("lyrics") %>% 
+      select(album_name, track_name, lyric) %>% 
+      unnest_tokens(output=word, input=lyric, token="words") %>% 
+      group_by(track_name, album_name) %>% 
+      summarize(Words=n()) %>% 
+      select(track_name, Words)
+    taylorsongs<-merge(taylorsongs, taylorwords, by="track_name")
+    taylorsongs<-taylorsongs %>% 
+      mutate(Duration=duration_ms/1000) %>% 
+      select(album_name, Duration, Words)
+    
+    
+    xdf<-data.frame(variable=input$variable) %>% 
+      mutate(xlabel=ifelse(variable=="Duration",
+                           "Duration (seconds)",
+                           "Word Count"))
+    
+    albums<-taylorsongs %>% 
+      filter(album_name %in% c(input$album1, input$album2))
+    
+    ggplot(data=albums, aes(x=get(input$variable))) + 
+      geom_histogram(bins=input$bins,alpha=0.5, 
+                     position="identity", 
+                     aes(fill=album_name))+
+      labs(title="Comparing the Length of Taylor Swift Songs",
+           x=xdf[1,2],
+           y="Count of Songs",
+           fill="Album")+
+      scale_fill_manual(labels=c(input$album1,
+                                 input$album2), 
+                        breaks=c(input$album1,
+                                 input$album2), 
+                        values=c("darkred", "lightblue"))+
+      theme_bw()+
+      theme(panel.grid.major.x = element_blank(),
+            panel.grid.minor.x = element_blank())
+  })
+  output$text <- renderText({
+    "This ShinyApp can be used to explore the differences in the lengths of Taylor Swift's songs. You can choose to compare length measured in either duration in seconds or word count."
+  })
+}
+
+shinyApp(ui = ui, server = server)
+```
+
+## 3. Bar Graph of Explicit Songs By Album
+```{r, eval=FALSE}
+plot3<-taylorsongs %>% 
+  select(album_name, explicit) %>% 
+  group_by(album_name) %>% 
+  summarize(expprop=sum(explicit/n())) %>% 
+  ggplot(aes(x=album_name, y=expprop))+
+  geom_bar(stat="identity", fill=albumcolors)+
+  theme_bw()+
+  scale_y_continuous(labels=percent, limits=c(0,1))+
+  theme(axis.text.x = element_text(angle = -35, vjust =0.5, hjust=0),
+        panel.grid.major.x = element_blank(),
+        panel.grid.minor.x = element_blank())+
+  geom_label(aes(label=percent(expprop)))+
+  labs(title="The Language of Taylor Swift's Songs Matures over Time",
+       x="Album",
+       y="Percentage of Explicit Songs")
+plot3
+```
+
+## 4. Bar Graph of Unique Words by Album
+```{r, eval=FALSE}
+wordiness<-taylorsongs %>% 
+  select(album_name, lyrics) %>% 
+  unnest("lyrics") %>% 
+  select(album_name, lyric) %>% 
+  unnest_tokens(output=word, input=lyric, token="words") %>% 
+  group_by(album_name) %>% 
+  count(word) %>% 
+  count(album_name) #counts the count of words, so counts unique words
+album_length<-taylorsongs %>%
+  select(album_name, duration_ms) %>% 
+  group_by(album_name) %>% 
+  summarize(album_duration_m=sum(duration_ms)/1000/60)
+wordiness$wordrate<-(wordiness$n)/album_length$album_duration_m #unique words per minute in the album
+
+plot4<-wordiness %>% 
+  ggplot(aes(x=album_name))+
+  geom_bar(stat="identity",aes(y=wordrate), fill=albumcolors)+
+  geom_segment(aes(x = 1, y = 13, xend = 5.3, yend = 17), 
+               arrow = arrow()) +
+  theme_bw()+
+  geom_label(aes(label=round(wordrate,2),y=wordrate))+
+  theme(axis.text.x = element_text(angle = -25, vjust =0.5, hjust=0),
+        panel.grid.major.x = element_blank())+
+  labs(title="Taylor Swift's Songs Use a Wider Vocabulary over Time",
+       x="Album",
+       y="Average Unique Words per Minute")
+plot4
+```
+
+# PART II: COMMERCIAL SUCCESS / TOUR
+
+## 5. Animation: Bar Graph of First Week Sales by Album
+
+This code was created in a separate r script.
+```{r, eval=FALSE}
+library(tidyverse)
+library(gganimate)
+library(png)
+library(gifski)
+
+sales<-read.csv("albumsales.csv")
+sales$Album<-factor(sales$Album, 
+                    levels=c("Taylor Swift","Fearless","Speak Now",
+                             "Red","1989","reputation","Lover","folklore",
+                             "evermore","Midnights","POETS"))
+
+albumcolors<- c("Taylor Swift"="#449e48", "Fearless"="#efc180",
+                "Speak Now"="#a7a", "Red"="#8e1600", "1989"="#a5c5e8",
+                "reputation"="#181818", "Lover"="#ff69b4", "folklore"="#767676",
+                "evermore"="#c5ac90", "Midnights"="#242e47",
+                "POETS"="#b2b9b1")
+
+p<-ggplot(sales, aes(x=Album, y=FirstWeekSales)) + 
+  geom_bar(stat='identity', aes(fill=Album)) +
+  scale_fill_manual(aesthetics = c("fill"), 
+                    drop=F, 
+                    values = albumcolors)+
+  theme_bw() +
+  theme(axis.text.x = element_text(angle = -35, vjust =0.5, hjust=0),
+        panel.grid.major.x = element_blank(),
+        panel.grid.minor.x = element_blank(),
+        legend.position = "none")+
+  geom_label(aes(label=FirstWeekSales))+
+  labs(title="Taylor Swift's Album's Are Increasingly Popular",
+       x="Album",
+       y="First Week Sales")+
+  transition_states(
+    Album,
+    transition_length = 100,
+    state_length = 40,
+    wrap=FALSE)+
+  shadow_mark() +
+  enter_grow()+
+  view_follow() # argument fixed_x = TRUE
+
+animate(p,fps = 60,duration=22, end_pause =50)
+```
+
+## 6. Comparative Boxplot of Setlist and Album Tempos
+```{r, fig.width=8, fig.height=10, eval=FALSE}
+taylorsongs$full<-"Full Album"
+erastour$full<-"Eras Tour Setlist"
+
+fullanderas<-rbind(taylorsongs,erastour)
+fullanderas<-fullanderas[fullanderas$album_name!="Taylor Swift",]
+
+plot6a<-ggplot(data=fullanderas, aes(y=tempo))+
+  geom_boxplot(aes(x=album_name, fill=full), position="dodge")+
+  theme_bw()+
+  scale_fill_manual(values=c("Full Album"="darkred","Eras Tour Setlist"="lightblue"))+
+  theme(axis.text.x = element_text(angle = -35, vjust =0.5, hjust=0),
+        panel.grid.major.x=element_blank(),
+        panel.grid.minor.x=element_blank())+
+  labs(subtitle="The Distribution of Tempos for Each Album",
+       x="Album",
+       y="Tempo")+
+  theme(legend.title = element_blank())
+
+mediantempo1<-taylorsongs %>% 
+  group_by(album_name) %>% 
+  summarize(median=median(tempo)) %>% 
+  slice(-1)
+  
+mediantempo2<-erastour %>% 
+  group_by(album_name) %>% 
+  summarize(median=median(tempo))
+
+mediantempodif<-data.frame(Album=mediantempo1$album_name,
+                           Difference=mediantempo2$median-mediantempo1$median)
+mediantempodif$fill<-ifelse(mediantempodif$Difference>0, "blue", "red")
+
+plot6b<-ggplot(mediantempodif, aes(x=Album, y=Difference))+
+  stat_identity(geom="bar", fill=mediantempodif$fill)+
+  theme_bw()+
+  theme(axis.text.x = element_text(angle = -35, vjust =0.5, hjust=0),
+        panel.grid.major.x=element_blank(),
+        panel.grid.minor.x=element_blank())+
+  labs(subtitle="A closer look at the difference in median tempo",
+       x="Album",
+       y="Difference in Tempo")+
+  geom_label(aes(label=round(Difference,2)), position = position_stack(
+    vjust = 0.5), 
+    size=3)
+
+plot6a+
+  plot6b+
+  plot_annotation(
+    title="Songs in the Eras Tour Setlist Are Faster than Album Songs")
+```
+
+
+## 7. Treemap of Songs on Taylor Swift Tour Setlists by Album
+```{r, fig.height=10, fig.width=20, eval=FALSE}
+p7a<-fearlesstour %>% 
+  group_by(album_name) %>% 
+  summarize(count=n()) %>% 
+  ggplot(aes(area=count, fill=album_name, 
+             label=paste(album_name,percent(count/sum(count)), sep="\n")))+
+  geom_treemap(show.legend=TRUE)+
+  geom_treemap_text(color="white", place="center",size=15)+
+  scale_colour_manual(values = albumcolors,
+    aesthetics = c("fill"), limits = names(albumcolors))+
+  theme(legend.position="none")+
+  labs(title="Fearless Tour", fill="Album")
+p7b<-speaknowtour %>% 
+  group_by(album_name) %>% 
+  summarize(count=n()) %>% 
+  ggplot(aes(area=count, fill=album_name, 
+             label=paste(album_name,percent(count/sum(count)), sep="\n")))+
+  geom_treemap(show.legend=TRUE)+
+  geom_treemap_text(color="white", place="center",size=15)+
+  scale_colour_manual(values = albumcolors,
+    aesthetics = c("fill"), limits = names(albumcolors))+
+  theme(legend.position="none")+
+  labs(title="Speak Now Tour", fill="Album")
+p7c<-redtour %>% 
+  group_by(album_name) %>% 
+  summarize(count=n()) %>% 
+  ggplot(aes(area=count, fill=album_name, 
+             label=paste(album_name,percent(count/sum(count)), sep="\n")))+
+  geom_treemap(show.legend=TRUE)+
+  geom_treemap_text(color="white", place="center",size=15)+
+  scale_colour_manual(values = albumcolors,
+    aesthetics = c("fill"), limits = names(albumcolors))+
+  theme(legend.position="none")+
+  labs(title="Red Tour", fill="Album")
+p7d<-X1989tour %>% 
+  group_by(album_name) %>% 
+  summarize(count=n()) %>% 
+  ggplot(aes(area=count, fill=album_name, 
+             label=paste(album_name,percent(count/sum(count)), sep="\n")))+
+  geom_treemap(show.legend=TRUE)+
+  geom_treemap_text(color="white", place="center",size=15)+
+  scale_colour_manual(values = albumcolors,
+    aesthetics = c("fill"), limits = names(albumcolors))+
+  theme(legend.position="none")+
+  labs(title="1989 Tour", fill="Album")
+p7e<-reptour %>% 
+  group_by(album_name) %>% 
+  summarize(count=n()) %>% 
+  ggplot(aes(area=count, fill=album_name, 
+             label=paste(album_name,percent(count/sum(count)), sep="\n")))+
+  geom_treemap(show.legend=TRUE)+
+  geom_treemap_text(color="white", place="center",size=15)+
+  scale_colour_manual(values = albumcolors,
+    aesthetics = c("fill"), limits = names(albumcolors))+
+  theme(legend.position="none")+
+  labs(title="Reputation Tour", fill="Album")
+p7f<-erastour %>% 
+  group_by(album_name) %>% 
+  summarize(count=n()) %>% 
+  ggplot(aes(area=count, fill=album_name, 
+             label=paste(album_name,percent(count/sum(count)), sep="\n")))+
+  geom_treemap(show.legend=TRUE)+
+  geom_treemap_text(color="white", place="center",size=15)+
+  scale_colour_manual(aesthetics = c("fill"), drop=F, values = albumcolors)+
+  theme(legend.position="none")+
+  labs(title="Eras Tour", fill="Album")
+
+((p7a+p7b+p7c)/(p7d+p7e+p7f))+plot_layout(guides = "collect")+ 
+  plot_annotation(title ="Songs from Each Album in Each Tour")
+
+```
+
+
+## 8. Shiny App: Shows by Country and Tour
+
+This code was created in a separate r script.
+```{r, eval=FALSE}
+library(tidyverse)
+library(scales)
+library(sf)
+library(rnaturalearth)
+library(rnaturalearthdata)
+
+ui <- fluidPage(
+  sidebarLayout(
+    sidebarPanel(
+      checkboxGroupInput("tour", "Tour", 
+                         c("Speak Now","Red",
+                           "1989","reputation", "Eras")), 
+    ),
+    mainPanel(
+      textOutput("text"),
+      tabsetPanel(tabPanel("Plot", plotOutput(outputId="plot")),
+                  tabPanel('Tables', tableOutput("table2"),
+                           tableOutput("table1")))
+    )
+  )
+)
+
+server <- function(input, output) {
+  output$plot <- renderPlot({
+    data<-read.csv("tourrevenue.csv")
+    data2<-data %>% 
+      filter(tour %in% input$tour) %>% 
+      group_by(Country) %>% 
+      summarize(totalshow=n())
+    world <- ne_countries(scale = "medium", returnclass = "sf")
+    tour.world <- merge(world,data2, by.x="admin", by.y="Country", all.x=TRUE)
+    ggplot(data = tour.world) + 
+      geom_sf(aes(fill=totalshow), color="black") +
+      scale_fill_gradient(trans = log_trans(base = 10), 
+                          high="#006396", low="#eefbfb",na.value = "white",
+                          name="Log of Number of Shows")+
+      labs(title="Taylor Swift's Global Reach Expands Every Tour")+
+      theme_void()
+  })
+  output$table1 <- renderTable({
+    data<-read.csv("tourrevenue.csv")
+    data2<-data %>% 
+      filter(tour %in% input$tour) %>% 
+      group_by(Country) %>% 
+      summarize(totalshow=n()) %>% 
+      arrange(desc(totalshow))
+    colnames(data2)<-c("Country", "Number of Shows")
+    data2
+  })
+  output$table2 <- renderTable({
+    data<-read.csv("tourrevenue.csv")
+    data2<-data %>% 
+      filter(tour %in% input$tour) %>% 
+      summarize(totalshow=n(),totalcountry=n_distinct(Country))
+    colnames(data2)<-c("Total Number of Shows","Total Number of Countries")
+    data2
+  })
+  
+  output$text <- renderText({
+    "This plot explores the growth of Taylor Swift's fanbase and global reach by displaying a chloropleth of her tours from Speak Now to the Eras Tour. Flipping through the tours shows how her audience has grown as she's toured more and more countries to meet increased and diverse demand."
+  })
+}
+
+shinyApp(ui = ui, server = server)
+```

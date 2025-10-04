@@ -1,0 +1,483 @@
+tour,Date,City,Country,Revenue
+Speak Now,2/9/2011,Singapore,Singapore,916850
+Speak Now,2/11/2011,Seoul,South Korea,385374
+Speak Now,2/13/2011,Osaka,Japan,758113
+Speak Now,2/16/2011,Tokyo,Japan,1738227
+Speak Now,2/17/2011,Tokyo,Japan,0
+Speak Now,2/19/2011,Quezon City,Philippines,859037
+Speak Now,2/21/2011,Hong Kong,China,1030633
+Speak Now,2/6/2011,Brussels,Belgium,219212
+Speak Now,2/7/2011,Rotterdam,Netherlands,248314
+Speak Now,2/9/2011,Oslo,Norway,815246
+Speak Now,2/12/2011,Oberhausen,Germany,370028
+Speak Now,2/15/2011,Assago,Italy,153303
+Speak Now,2/17/2011,Paris,France,201781
+Speak Now,2/19/2011,Madrid,Spain,251864
+Speak Now,2/22/2011,Birmingham,United Kingdom,508854
+Speak Now,2/25/2011,Belfast,United Kingdom,379001
+Speak Now,2/27/2011,Dublin,Ireland,419806
+Speak Now,2/29/11,Manchester,United Kingdom,580558
+Speak Now,30-Mar,London,United Kingdom,891152
+Speak Now,27-May,Omaha,United States of America,1717104
+Speak Now,28-May,Omaha,United States of America,0
+Speak Now,29-May,Des Moines,United States of America,862771
+Speak Now,2-Jun,Sunrise,United States of America,1582951
+Speak Now,3-Jun,Sunrise,United States of America,0
+Speak Now,4-Jun,Orlando,United States of America,791980
+Speak Now,7-Jun,Columbus,United States of America,955259
+Speak Now,8-Jun,Milwaukee,United States of America,897042
+Speak Now,11-Jun,Detroit,United States of America,3453549
+Speak Now,14-Jun,Saint Paul,United States of America,1913737
+Speak Now,15-Jun,Saint Paul,United States of America,0
+Speak Now,18-Jun,Pittsburgh,United States of America,4009118
+Speak Now,21-Jun,Buffalo,United States of America,966749
+Speak Now,22-Jun,Hartford,United States of America,810165
+Speak Now,25-Jun,Foxborough,United States of America,8026350
+Speak Now,26-Jun,Foxborough,United States of America,0
+Speak Now,30-Jun,Greensboro,United States of America,990701
+Speak Now,1-Jul,Knoxville,United States of America,903875
+Speak Now,14-Jul,Montreal,Canada,1254230
+Speak Now,15-Jul,Toronto,Canada,3036000
+Speak Now,16-Jul,Toronto,Canada,0
+Speak Now,19-Jul,Newark,United States of America,3875463
+Speak Now,20-Jul,Newark,United States of America,0
+Speak Now,23-Jul,Newark,United States of America,0
+Speak Now,24-Jul,Newark,United States of America,0
+Speak Now,28-Jul,Grand Rapids,United States of America,724854
+Speak Now,29-Jul,Indianapolis,United States of America,877175
+Speak Now,30-Jul,Cleveland,United States of America,976954
+Speak Now,2-Aug,"Washington, D.C.",United States of America,2068789
+Speak Now,3-Aug,"Washington, D.C.",United States of America,0
+Speak Now,6-Aug,Philadelphia,United States of America,4268678
+Speak Now,9-Aug,Rosemont,United States of America,1909603
+Speak Now,10-Aug,Rosemont,United States of America,0
+Speak Now,13-Aug,St. Louis,United States of America,1850159
+Speak Now,14-Aug,St. Louis,United States of America,0
+Speak Now,18-Aug,Edmonton,Canada,2136270
+Speak Now,19-Aug,Edmonton,Canada,0
+Speak Now,23-Aug,Los Angeles,United States of America,3927154
+Speak Now,24-Aug,Los Angeles,United States of America,0
+Speak Now,27-Aug,Los Angeles,United States of America,0
+Speak Now,28-Aug,Los Angeles,United States of America,0
+Speak Now,1-Sep,San Jose,United States of America,1825448
+Speak Now,2-Sep,San Jose,United States of America,0
+Speak Now,3-Sep,Sacramento,United States of America,934326
+Speak Now,6-Sep,Portland,United States of America,903445
+Speak Now,7-Sep,Tacoma,United States of America,1289430
+Speak Now,10-Sep,Vancouver,Canada,2190680
+Speak Now,11-Sep,Vancouver,Canada,0
+Speak Now,16-Sep,Nashville,United States of America,1841134
+Speak Now,17-Sep,Nashville,United States of America,0
+Speak Now,20-Sep,Bossier City,United States of America,728546
+Speak Now,21-Sep,Tulsa,United States of America,907573
+Speak Now,24-Sep,Kansas City,United States of America,3148046
+Speak Now,27-Sep,Denver,United States of America,834916
+Speak Now,28-Sep,Salt Lake City,United States of America,896946
+Speak Now,10/1/2025,Atlanta,United States of America,1726661
+Speak Now,10/2/2025,Atlanta,United States of America,0
+Speak Now,4-Oct,North Little Rock,United States of America,856123
+Speak Now,5-Oct,New Orleans,United States of America,830289
+Speak Now,8-Oct,Arlington,United States of America,4337062
+Speak Now,10/11/2025,Louisville,United States of America,1003828
+Speak Now,14-Oct,Lubbock,United States of America,710426
+Speak Now,15-Oct,Oklahoma City,United States of America,758364
+Speak Now,20-Oct,San Diego,United States of America,792634
+Speak Now,21-Oct,Glendale,United States of America,1826025
+Speak Now,22-Oct,Glendale,United States of America,0
+Speak Now,25-Oct,San Antonio,United States of America,901535
+Speak Now,26-Oct,Austin,United States of America,752078
+Speak Now,29-Oct,Lexington,United States of America,1041935
+Speak Now,30-Oct,Memphis,United States of America,820036
+Speak Now,5-Nov,Houston,United States of America,3435756
+Speak Now,11-Nov,Jacksonville,United States of America,749099
+Speak Now,12-Nov,Tampa,United States of America,914300
+Speak Now,13-Nov,Miami,United States of America,786904
+Speak Now,11/16/2025,Charlotte,United States of America,920903
+Speak Now,17-Nov,Raleigh,United States of America,866056
+Speak Now,18-Nov,Columbia,United States of America,828231
+Speak Now,21-Nov,New York City,United States of America,1988411
+Speak Now,22-Nov,New York City,United States of America,0
+Speak Now,3/2/2012,Perth,Australia,1878530
+Speak Now,4-Mar,Adelaide,Australia,1075370
+Speak Now,3/6/2012,Brisbane,Australia,2416030
+Speak Now,3/7/2012,Brisbane,Australia,0
+Speak Now,3/9/2012,Sydney,Australia,3420360
+Speak Now,3/10/2012,Sydney,Australia,0
+Speak Now,3/12/2012,Melbourne,Australia,4151650
+Speak Now,3/13/2012,Melbourne,Australia,0
+Speak Now,3/14/2012,Melbourne,Australia,0
+Speak Now,3/16/2012,Auckland,New Zealand,2888560
+Speak Now,3/17/2012,Auckland,New Zealand,0
+Speak Now,3/18/2012,Auckland,New Zealand,0
+Red,41346,Omaha,United States of America,2243164
+Red,41347,Omaha,United States of America,0
+Red,41351,St. Louis,United States of America,2346203
+Red,41352,St. Louis,United States of America,0
+Red,41355,Charlotte,United States of America,1162733
+Red,41356,Columbia,United States of America,996114
+Red,41360,Newark,United States of America,3565317
+Red,41361,Newark,United States of America,0
+Red,41362,Newark,United States of America,0
+Red,41374,Miami,United States of America,1010175
+Red,41375,Orlando,United States of America,2054128
+Red,41376,Orlando,United States of America,0
+Red,41382,Atlanta,United States of America,2048023
+Red,41383,Atlanta,United States of America,0
+Red,41384,Tampa,United States of America,1132095
+Red,41389,Cleveland,United States of America,1247605
+Red,41390,Indianapolis,United States of America,1082042
+Red,41391,Lexington,United States of America,1342699
+Red,41398,Detroit,United States of America,3969059
+Red,41401,Louisville,United States of America,1246491
+Red,41402,Columbus,United States of America,1155170
+Red,41405,"Washington, D.C.",United States of America,2489205
+Red,41406,"Washington, D.C.",United States of America,0
+Red,41410,Houston,United States of America,961422
+Red,41415,Austin,United States of America,935631
+Red,41416,San Antonio,United States of America,1105253
+Red,41419,Arlington,United States of America,4589266
+Red,41422,Glendale,United States of America,2239370
+Red,41423,Glendale,United States of America,0
+Red,41426,Salt Lake City,United States of America,1139360
+Red,41427,Denver,United States of America,1076069
+Red,41439,Toronto,Canada,7863310
+Red,41440,Toronto,Canada,0
+Red,41447,Winnipeg,Canada,3175430
+Red,41450,Edmonton,Canada,2379870
+Red,41451,Edmonton,Canada,0
+Red,41454,Vancouver,Canada,3974410
+Red,41461,Pittsburgh,United States of America,4718518
+Red,41468,East Rutherford,United States of America,4670011
+Red,41474,Philadelphia,United States of America,8822335
+Red,41475,Philadelphia,United States of America,0
+Red,41481,Foxborough,United States of America,9464063
+Red,41482,Foxborough,United States of America,0
+Red,41487,Des Moines,United States of America,1075576
+Red,41488,Kansas City,United States of America,2093172
+Red,41489,Kansas City,United States of America,0
+Red,41492,Wichita,United States of America,983882
+Red,41493,Tulsa,United States of America,868955
+Red,41496,Chicago,United States of America,4149148
+Red,41501,San Diego,United States of America,948541
+Red,41505,Los Angeles,United States of America,4734463
+Red,41506,Los Angeles,United States of America,0
+Red,41509,Los Angeles,United States of America,0
+Red,41510,Los Angeles,United States of America,0
+Red,41513,Sacramento,United States of America,1138103
+Red,41516,Portland,United States of America,1084760
+Red,41517,Tacoma,United States of America,1584049
+Red,41523,Fargo,United States of America,1661578
+Red,41524,Saint Paul,United States of America,2320937
+Red,41525,Saint Paul,United States of America,0
+Red,41529,Greensboro,United States of America,1109253
+Red,41530,Raleigh,United States of America,1088612
+Red,41531,Charlottesville,United States of America,997216
+Red,41536,Nashville,United States of America,3336545
+Red,41537,Nashville,United States of America,0
+Red,41538,Nashville,United States of America,0
+Red,41607,Auckland,New Zealand,3100290
+Red,41608,Auckland,New Zealand,0
+Red,41609,Auckland,New Zealand,0
+Red,41612,Sydney,Australia,4096060
+Red,41615,Brisbane,Australia,3895810
+Red,41619,Perth,Australia,2364080
+Red,41622,Melbourne,Australia,4547250
+Red,1-Feb,London,United Kingdom,5829240
+Red,2-Feb,London,United Kingdom,0
+Red,4-Feb,London,United Kingdom,0
+Red,7-Feb,Berlin,Germany,755006
+Red,10-Feb,London,United Kingdom,0
+Red,11-Feb,London,United Kingdom,0
+Red,30-May,Shanghai,China,1864934
+Red,1-Jun,Saitama,Japan,1837147
+Red,4-Jun,Jakarta,Indonesia,1481473
+Red,6-Jun,Pasay,Philippines,1511662
+Red,9-Jun,Singapore,Singapore,2524080
+Red,11-Jun,Kuala Lumpur,Malaysia,998608
+Red,12-Jun,Singapore,Singapore,0
+1989,5-May,Tokyo,Japan,10586828
+1989,6-May,Tokyo,Japan,0
+1989,20-May,Bossier City,United States of America,1458197
+1989,22-May,Baton Rouge,United States of America,4119670
+1989,30-May,Detroit,United States of America,5999690
+1989,2-Jun,Louisville,United States of America,1863281
+1989,3-Jun,Cleveland,United States of America,1732041
+1989,6-Jun,Pittsburgh,United States of America,5836926
+1989,8-Jun,Charlotte,United States of America,1627798
+1989,9-Jun,Raleigh,United States of America,1653762
+1989,12-Jun,Philadelphia,United States of America,11987816
+1989,13-Jun,Philadelphia,United States of America,0
+1989,19-Jun,Cologne,Germany,2054690
+1989,20-Jun,Cologne,Germany,0
+1989,21-Jun,Amsterdam,Netherlands,800829
+1989,23-Jun,Glasgow,United Kingdom,1119300
+1989,24-Jun,Manchester,United Kingdom,1478760
+1989,45833,London,United Kingdom,0
+1989,29-Jun,Dublin,Ireland,1975510
+1989,30-Jun,Dublin,Ireland,0
+1989,6-Jul,Ottawa,Canada,1325480
+1989,7-Jul,Montreal,Canada,1499040
+1989,10-Jul,East Rutherford,United States of America,13423858
+1989,11-Jul,East Rutherford,United States of America,0
+1989,13-Jul,"Washington, D.C.",United States of America,9730596
+1989,14-Jul,"Washington, D.C.",United States of America,0
+1989,18-Jul,Chicago,United States of America,11469887
+1989,19-Jul,Chicago,United States of America,0
+1989,24-Jul,Foxborough,United States of America,12533166
+1989,25-Jul,Foxborough,United States of America,0
+1989,1-Aug,Vancouver,Canada,4081820
+1989,4-Aug,Edmonton,Canada,2387080
+1989,5-Aug,Edmonton,Canada,0
+1989,8-Aug,Seattle,United States of America,6050643
+1989,14-Aug,Santa Clara,United States of America,13031146
+1989,15-Aug,Santa Clara,United States of America,0
+1989,17-Aug,Glendale,United States of America,3029628
+1989,18-Aug,Glendale,United States of America,0
+1989,21-Aug,Los Angeles,United States of America,8961681
+1989,22-Aug,Los Angeles,United States of America,0
+1989,24-Aug,Los Angeles,United States of America,0
+1989,25-Aug,Los Angeles,United States of America,0
+1989,26-Aug,Los Angeles,United States of America,0
+1989,29-Aug,San Diego,United States of America,5475237
+1989,4-Sep,Salt Lake City,United States of America,1589686
+1989,5-Sep,Denver,United States of America,2868991
+1989,6-Sep,Denver,United States of America,0
+1989,September 9[d],Houston,United States of America,5202196
+1989,11-Sep,Saint Paul,United States of America,5514863
+1989,12-Sep,Saint Paul,United States of America,0
+1989,13-Sep,Saint Paul,United States of America,0
+1989,16-Sep,Indianapolis,United States of America,1550268
+1989,17-Sep,Columbus,United States of America,3369693
+1989,18-Sep,Columbus,United States of America,0
+1989,21-Sep,Kansas City,United States of America,2967558
+1989,22-Sep,Kansas City,United States of America,0
+1989,25-Sep,Nashville,United States of America,3354844
+1989,26-Sep,Nashville,United States of America,0
+1989,45928,St. Louis,United States of America,3452940
+1989,45929,St. Louis,United States of America,0
+1989,2-Oct,Toronto,Canada,8670990
+1989,3-Oct,Toronto,Canada,0
+1989,8-Oct,Des Moines,United States of America,1566321
+1989,9-Oct,Omaha,United States of America,3121421
+1989,10-Oct,Omaha,United States of America,0
+1989,45942,Fargo,United States of America,2219188
+1989,17-Oct,Arlington,United States of America,7396733
+1989,20-Oct,Lexington,United States of America,1870471
+1989,21-Oct,Greensboro,United States of America,1662171
+1989,24-Oct,Atlanta,United States of America,6034846
+1989,27-Oct,Miami,United States of America,1527919
+1989,31-Oct,Tampa,United States of America,6202515
+1989,7-Nov,Singapore,Singapore,3217569
+1989,8-Nov,Singapore,Singapore,0
+1989,10-Nov,Shanghai,China,5917348
+1989,11-Nov,Shanghai,China,0
+1989,12-Nov,Shanghai,China,0
+1989,28-Nov,Sydney,Australia,6571683
+1989,5-Dec,Brisbane,Australia,4759471
+1989,7-Dec,Adelaide,Australia,2407499
+1989,8-Dec,Adelaide,Australia,0
+1989,10-Dec,Melbourne,Australia,10421553
+1989,11-Dec,Melbourne,Australia,0
+1989,12-Dec,Melbourne,Australia,0
+reputation,8-May,Glendale,United States of America,7214478
+reputation,11-May,Santa Clara,United States of America,14006963
+reputation,12-May,Santa Clara,United States of America,0
+reputation,18-May,Pasadena,United States of America,16251980
+reputation,19-May,Pasadena,United States of America,0
+reputation,22-May,Seattle,United States of America,8672219
+reputation,25-May,Denver,United States of America,7926366
+reputation,1-Jun,Chicago,United States of America,14576697
+reputation,2-Jun,Chicago,United States of America,0
+reputation,8-Jun,Manchester,United Kingdom,6169724
+reputation,9-Jun,Manchester,United Kingdom,0
+reputation,15-Jun,Dublin,Ireland,8567769
+reputation,16-Jun,Dublin,Ireland,0
+reputation,22-Jun,London,United Kingdom,12214933
+reputation,23-Jun,London,United Kingdom,0
+reputation,30-Jun,Louisville,United States of America,4928219
+reputation,7-Jul,Columbus,United States of America,6606529
+reputation,10-Jul,Landover,United States of America,11396004
+reputation,11-Jul,Landover,United States of America,0
+reputation,13-Jul,Philadelphia,United States of America,11951047
+reputation,14-Jul,Philadelphia,United States of America,0
+reputation,17-Jul,Cleveland,United States of America,5148757
+reputation,20-Jul,East Rutherford,United States of America,22031386
+reputation,21-Jul,East Rutherford,United States of America,0
+reputation,22-Jul,East Rutherford,United States of America,0
+reputation,26-Jul,Foxborough,United States of America,21779846
+reputation,27-Jul,Foxborough,United States of America,0
+reputation,28-Jul,Foxborough,United States of America,0
+reputation,3-Aug,Toronto,Canada,11177000
+reputation,4-Aug,Toronto,Canada,
+reputation,7-Aug,Pittsburgh,United States of America,6230876
+reputation,10-Aug,Atlanta,United States of America,18089415
+reputation,11-Aug,Atlanta,United States of America,0
+reputation,14-Aug,Tampa,United States of America,7244264
+reputation,18-Aug,Miami Gardens,United States of America,7072164
+reputation,25-Aug,Nashville,United States of America,9007179
+reputation,28-Aug,Detroit,United States of America,6597852
+reputation,31-Aug,Minneapolis,United States of America,10242024
+reputation,1-Sep,Minneapolis,United States of America,0
+reputation,8-Sep,Kansas City,United States of America,6730138
+reputation,15-Sep,Indianapolis,United States of America,6531245
+reputation,18-Sep,St. Louis,United States of America,4884054
+reputation,22-Sep,New Orleans,United States of America,6491546
+reputation,29-Sep,Houston,United States of America,9350275
+reputation,5-Oct,Arlington,United States of America,15006157
+reputation,6-Oct,Arlington,United States of America,0
+reputation,19-Oct,Perth,Australia,4153658
+reputation,26-Oct,Melbourne,Australia,6755570
+reputation,2-Nov,Sydney,Australia,7686564
+reputation,6-Nov,Brisbane,Australia,4338127
+reputation,9-Nov,Auckland,New Zealand,3617593
+reputation,20-Nov,Tokyo,Japan,14859847
+reputation,21-Nov,Tokyo,Japan,0
+Eras,45733,Glendale,United States of America,
+Eras,45734,Glendale,United States of America,
+Eras,45740,Paradise,United States of America,
+Eras,45741,Paradise,United States of America,
+Eras,45747,Arlington,United States of America,
+Eras,45748,Arlington,United States of America,
+Eras,45749,Arlington,United States of America,
+Eras,45760,Tampa,United States of America,
+Eras,45761,Tampa,United States of America,
+Eras,45762,Tampa,United States of America,
+Eras,45768,Houston,United States of America,
+Eras,45769,Houston,United States of America,
+Eras,45770,Houston,United States of America,
+Eras,45775,Atlanta,United States of America,
+Eras,45776,Atlanta,United States of America,
+Eras,45777,Atlanta,United States of America,
+Eras,45782,Nashville,United States of America,
+Eras,45783,Nashville,United States of America,
+Eras,45784,Nashville,United States of America,
+Eras,45789,Philadelphia,United States of America,
+Eras,45790,Philadelphia,United States of America,
+Eras,45791,Philadelphia,United States of America,
+Eras,45796,Foxborough,United States of America,
+Eras,45797,Foxborough,United States of America,
+Eras,45798,Foxborough,United States of America,
+Eras,45803,East Rutherford,United States of America,
+Eras,45804,East Rutherford,United States of America,
+Eras,45805,East Rutherford,United States of America,
+Eras,45810,Chicago,United States of America,
+Eras,45811,Chicago,United States of America,
+Eras,45812,Chicago,United States of America,
+Eras,45817,Detroit,United States of America,
+Eras,45818,Detroit,United States of America,
+Eras,45824,Pittsburgh,United States of America,
+Eras,45825,Pittsburgh,United States of America,
+Eras,45831,Minneapolis,United States of America,
+Eras,45832,Minneapolis,United States of America,
+Eras,45838,Cincinnati,United States of America,
+Eras,45839,Cincinnati,United States of America,
+Eras,45845,Kansas City,United States of America,
+Eras,45846,Kansas City,United States of America,
+Eras,45852,Denver,United States of America,
+Eras,45853,Denver,United States of America,
+Eras,45860,Seattle,United States of America,
+Eras,45861,Seattle,United States of America,
+Eras,45866,Santa Clara,United States of America,
+Eras,45867,Santa Clara,United States of America,
+Eras,45872,Inglewood,United States of America,
+Eras,45873,Inglewood,United States of America,
+Eras,45874,Inglewood,United States of America,
+Eras,45876,Inglewood,United States of America,
+Eras,45877,Inglewood,United States of America,
+Eras,45878,Inglewood,United States of America,
+Eras,45893,Mexico City,Mexico,
+Eras,45894,Mexico City,Mexico,
+Eras,45895,Mexico City,Mexico,
+Eras,45896,Mexico City,Mexico,
+Eras,45970,Buenos Aires,Argentina,
+Eras,45972,Buenos Aires,Argentina,
+Eras,45973,Buenos Aires,Argentina,
+Eras,45978,Rio de Janeiro,Brazil,
+Eras,45980,Rio de Janeiro,Brazil,
+Eras,45981,Rio de Janeiro,Brazil,
+Eras,45985,São Paulo,Brazil,
+Eras,45986,São Paulo,Brazil,
+Eras,45987,São Paulo,Brazil,
+Eras,45695,Tokyo,Japan,
+Eras,45696,Tokyo,Japan,
+Eras,45697,Tokyo,Japan,
+Eras,45698,Tokyo,Japan,
+Eras,45704,Melbourne,Australia,
+Eras,45705,Melbourne,Australia,
+Eras,45706,Melbourne,Australia,
+Eras,45711,Sydney,Australia,
+Eras,45712,Sydney,Australia,
+Eras,45713,Sydney,Australia,
+Eras,45714,Sydney,Australia,
+Eras,45718,Singapore,Singapore,
+Eras,45719,Singapore,Singapore,
+Eras,45720,Singapore,Singapore,
+Eras,45723,Singapore,Singapore,
+Eras,45724,Singapore,Singapore,
+Eras,45725,Singapore,Singapore,
+Eras,45786,Nanterre,France,
+Eras,45787,Nanterre,France,
+Eras,45788,Nanterre,France,
+Eras,45789,Nanterre,France,
+Eras,45794,Stockholm,Sweden,
+Eras,45795,Stockholm,Sweden,
+Eras,45796,Stockholm,Sweden,
+Eras,45801,Lisbon,Portugal,
+Eras,45802,Lisbon,Portugal,
+Eras,45806,Madrid,Spain,
+Eras,45807,Madrid,Spain,
+Eras,45810,Décines-Charpieu,France,
+Eras,45811,Décines-Charpieu,France,
+Eras,45815,Edinburgh,United Kingdom,
+Eras,45816,Edinburgh,United Kingdom,
+Eras,45817,Edinburgh,United Kingdom,
+Eras,45821,Liverpool,United Kingdom,
+Eras,45822,Liverpool,United Kingdom,
+Eras,45823,Liverpool,United Kingdom,
+Eras,45826,Cardiff,United Kingdom,
+Eras,45829,London,United Kingdom,
+Eras,45830,London,United Kingdom,
+Eras,45831,London,United Kingdom,
+Eras,45836,Dublin,Ireland,
+Eras,45837,Dublin,Ireland,
+Eras,45838,Dublin,Ireland,
+Eras,45842,Amsterdam,Netherlands,
+Eras,45843,Amsterdam,Netherlands,
+Eras,45844,Amsterdam,Netherlands,
+Eras,45847,Zürich,Switzerland,
+Eras,45848,Zürich,Switzerland,
+Eras,45851,Milan,Italy,
+Eras,45852,Milan,Italy,
+Eras,45855,Gelsenkirchen,Germany,
+Eras,45856,Gelsenkirchen,Germany,
+Eras,45857,Gelsenkirchen,Germany,
+Eras,45861,Hamburg,Germany,
+Eras,45862,Hamburg,Germany,
+Eras,45865,Munich,Germany,
+Eras,45866,Munich,Germany,
+Eras,45870,Warsaw,Poland,
+Eras,45871,Warsaw,Poland,
+Eras,45872,Warsaw,Poland,
+Eras,45884,London,United Kingdom,
+Eras,45885,London,United Kingdom,
+Eras,45886,London,United Kingdom,
+Eras,45888,London,United Kingdom,
+Eras,45889,London,United Kingdom,
+Eras,45948,Miami Gardens,United States of America,
+Eras,45949,Miami Gardens,United States of America,
+Eras,45950,Miami Gardens,United States of America,
+Eras,45955,New Orleans,United States of America,
+Eras,45956,New Orleans,United States of America,
+Eras,45957,New Orleans,United States of America,
+Eras,45962,Indianapolis,United States of America,
+Eras,45963,Indianapolis,United States of America,
+Eras,45964,Indianapolis,United States of America,
+Eras,45975,Toronto,Canada,
+Eras,45976,Toronto,Canada,
+Eras,45977,Toronto,Canada,
+Eras,45982,Toronto,Canada,
+Eras,45983,Toronto,Canada,
+Eras,45984,Toronto,Canada,
+Eras,45997,Vancouver,Canada,
+Eras,45998,Vancouver,Canada,
+Eras,45999,Vancouver,Canada,

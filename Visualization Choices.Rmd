@@ -1,0 +1,82 @@
+---
+title: "Visualization Choices"
+author: "Kira Chung"
+date: "2025-04-09"
+output: pdf_document
+linestretch: 1
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Accessibility
+
+Throughout all of my plots, I used color deliberately and with awareness of color deficiencies. For plots that use a different color for each album, the color is meant to double code the plotted geometry to indicate which album is represented. In plot 7, the treemaps have a label for album as well, making the plots understandable even if the viewer can't distinguish the colors from each other. Similarly, in plots 3, 4, and 5, the bars are labeled with the album names on the x axis. When using color for a scale in plots 1 and 8, I used a monochrome blue scale that is understandable even with color deficiencies because it is the intensity that varies. For plots 2 and 6, the I used red and blue for comparisons and used cvd grids to confirm that the shades I chose were distinguishable for various forms of colorblindness.
+
+
+# Overall Choices
+
+## Visualization choices that are consistent throughout my plots
+
+Throughout my project, I attempted to be consistent with my theme, including the angles of my axis labels and my color palette choices. I typically used red and blue for comparisons of two things. When I was comparing all of the albums, I used colors associated with Swift's albums. Last, I used a monochrome scale of blues when I had a continuous color scale for counts and quantities. To reduce clutter, I typically used the black and white theme in ggplot, but I also used the void theme for my chloropleth in order to remove distracting grid lines. Most of my plots used a categorical x axis, so I also removed vertical grid lines to simplify my plots.
+
+I also made a strong effort to integrate my text and images by adding labels with my values directly onto the plotted geometry. I also tried to reduce the need for legends by labeling my tree maps adding x-axis labels with album names. Another way I improved my data visualizations throughout my project was by using deliberate and persuasive titles to guide the viewer's understanding of the plots. Instead of giving a simple description of the type of plot and variables that are displayed, I decided to use titles that explained what I wanted viewers to take away from my plots.
+
+
+# Plot by Plot
+
+### 1. Heatmap of Song Count by Key and Album
+
+Plot 1 was made with plotly. I chose to use a color scale that helps with accessibility needs and conforms to general expectations about what lighter or darker colors mean. I chose to use a scale where 0 was represented by white and values on the higher end of possible values were represented by dark blue, fitting to the audience's expectation that darker colors represent higher concentration or larger values. Because plotly is interactive, the viewer can also hover over the rectangles to see more information about the counts, allowing me to integrate my text and graphics in a clean way. This hover information is helpful, because a color gradient is sometimes difficult to use when trying ascertain specific values.
+
+### 2. Histogram of Length of Songs by Album 
+
+Plot 2 is an interactive Shiny App that can be used to compare the lengths of two different albums at once. Length can be measured either in time duration or word count, and the x-axis label changes accordingly. I chose to make the histogram bars slightly transparent by changing the alpha levels so that both could be viewed at once. Because the data changes with the album input selected, I also made the number of bins a slider input so that it could be adjusted with the data to make the most useful graph. 
+
+### 3. Bar Graph of Explicit Songs By Album
+
+By manually specifying the y-axis length in plot 3, I was able to accurately reflect the differences in percentages between albums. I used a scale from 0% to 100% so that the comparison of the filled bars visually reflects the proportion of the album songs that are explicit.
+
+### 4. Bar Graph of Unique Words by Album
+
+In plot 4, I added an arrow to help guide the viewer and highlight the trend in the graph that I wanted viewers to understand. The arrow emphasizes the increasing number of unique words per minute in Swift's albums.
+
+### 5. Bar Graph of First Week Sales by Album
+
+Plot 5 is an animated bar graph. My purpose was to emphasize how record-breaking the first week sales numbers were for *Midnights* and *THE TORTURED POETS DEPARTMENT*, so I adjusted the plot to refit the axes to the data every time a new bar was added. This makes the graphs resemble snapshots in time, where each frame is created without knowledge of what the next data will add. Having both the x and y axes adjust every time supported my purpose because the previous bars would shrink when the next, larger data was added. The addition of *Midnights* and especially *THE TORTURED POETS DEPARTMENT* shrunk the bars for the other albums' first week sales drastically, visually representing how much larger the successes of her two most recent albums were than her previous albums. This choice of animation style keeps all of the numbers in perspective of each other.
+
+### 6. Comparative Boxplot of Setlist and Album Tempos
+
+Plot 6 shows the tempos of album songs and Eras Tour setlist songs in two different ways. The plot on the left provides more comprehensive information by showing the overall distribution of album songs and setlist songs for each album. The plot on the right is easier to understand, with only 10 bars instead of 20 boxplots. I emphasized the positive and negative values by having location above or below the axis and fill color reflect whether a value is a positive or negative difference. The colors for the bar plot on the right align with standards of having red symbolize negative and blue symbolize positive. I decided to include both plots side by side to have an option that includes more information about the data (especially for those with a decent understanding of statistics and boxplots) and an option that simplifies the numbers to get the main point across.
+
+### 7. Treemap of Songs on Taylor Swift Tour Setlists by Album
+
+Plot 7 makes use of small multiples to show differences between the distribution of songs among albums on different tour setlists. To avoid over complicating the plot and adding too many elements, I separated the plots by the category of tour and made a treemap for each tour. The treemap visually shows the difference in the amount of space on the setlists that each album takes up.
+
+### 8. Shows by Country and Tour
+
+Plot 8, a chloropleth comparing the number of shows in each country for different tours, uses a log transformation for the color scale. Without the log transformation, the US would be the darkest blue, and the rest of the countries be very similar shades of light blue. The log scales pulls the number of US shows closer to the rest of the quantities for other countries, allowing the color fill of the country to have more meaning. The inputs allow the viewer to adjust which tours are included in the show counts for the chloropleth, so when they are added one at a time, we can see how her global reach expands every tour. Because the log scale makes translating the color intensity to a count of shows difficult, I also included a separate tab with summary tables of show counts and country counts for each tour. For the color palette, white represents no shows and dark blue represents a count of shows on the higher end. White representing no shows and light blue representing a count of shows on the lower end includes 0 shows on the continuous color scale.
+
+\newpage
+
+# Sources
+
+Day, M. (2024, April 18). *All of Taylor Swift’s 1st Week album sales numbers*. Kiss 95.1. https://kiss951.com/listicle/1st-week-taylor-swift-album-sales/ 
+
+Thompson W (2025). *taylor: Lyrics and Song Data for Taylor Swift's Discography*. R package version 3.2.0, https://github.com/wjakethompson/taylor, https://taylor.wjakethompson.com.
+
+Wikipedia contributors. (2025, April 10). The 1989 World Tour. In *Wikipedia, The Free Encyclopedia*. Retrieved 17:02, April 10, 2025, from https://en.wikipedia.org/w/index.php?title=The_1989_World_Tour&oldid=1284910300
+
+Wikipedia contributors. (2025, April 7). The Eras Tour. In *Wikipedia, The Free Encyclopedia*. Retrieved 17:01, April 10, 2025, from https://en.wikipedia.org/w/index.php?title=The_Eras_Tour&oldid=1284473479
+
+Wikipedia contributors. (2025, March 28). Fearless Tour. In *Wikipedia, The Free Encyclopedia*. Retrieved 17:02, April 10, 2025, from https://en.wikipedia.org/w/index.php?title=Fearless_Tour&oldid=1282836612
+
+Wikipedia contributors. (2025, April 5). The Red Tour. In *Wikipedia, The Free Encyclopedia*. Retrieved 17:02, April 10, 2025, from https://en.wikipedia.org/w/index.php?title=The_Red_Tour&oldid=1284106755
+
+Wikipedia contributors. (2025, March 19). Reputation Stadium Tour. In *Wikipedia, The Free Encyclopedia*. Retrieved 17:02, April 10, 2025, from https://en.wikipedia.org/w/index.php?title=Reputation_Stadium_Tour&oldid=1281312787
+
+Wikipedia contributors. (2025, March 18). Speak Now World Tour. In *Wikipedia, The Free Encyclopedia*. Retrieved 17:03, April 10, 2025, from https://en.wikipedia.org/w/index.php?title=Speak_Now_World_Tour&oldid=1281097839
+
+
+

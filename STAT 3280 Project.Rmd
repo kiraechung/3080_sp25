@@ -1,0 +1,323 @@
+---
+title: "The Evolution of Taylor Swift"
+author: "Kira Chung"
+date: "Spring 2025"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE) 
+```
+
+```{r,echo=FALSE}
+## SETUP: loading dependencies, creating subsets for tours and albums
+library("dplyr")
+library("ggplot2")
+library("tidyr")
+library("taylor")
+library("ggalluvial")
+library("patchwork")
+library("treemapify") #only for treemaps
+library("hexbin") # only for heatmap but idek if i needed this 
+library("scales")
+library("tidytext")
+library("taylor")
+library("plotly")
+library("shiny")
+library("knitr")
+
+taylorsongs<-read.csv("taylorsongs.csv", header = TRUE)
+
+taylorsongs<-taylorsongs %>% 
+  left_join(taylor_album_songs[,c("track_name","lyrics")], by="track_name")
+
+taylorsongs$album_name<-factor(taylorsongs$album_name, levels=c("Taylor Swift","Fearless","Speak Now","Red","1989","reputation","Lover","folklore","evermore","Midnights","POETS"))
+
+albumcolors<- c("Taylor Swift"="#449e48", "Fearless"="#efc180",
+                "Speak Now"="#a7a", "Red"="#8e1600", "1989"="#a5c5e8",
+                "reputation"="#181818", "Lover"="#ff69b4", "folklore"="#767676",
+                "evermore"="#c5ac90", "Midnights"="#242e47",
+                "POETS"="#b2b9b1")
+
+fearlesstour<-taylorsongs[taylorsongs[,"fearlesstour"]==TRUE,]
+redtour<-taylorsongs[taylorsongs[,"redtour"]==TRUE,]
+speaknowtour<-taylorsongs[taylorsongs[,"speaknowtour"]==TRUE,]
+X1989tour<-taylorsongs[taylorsongs[,"X1989tour"]==TRUE,]
+reptour<-taylorsongs[taylorsongs[,"reptour"]==TRUE,]
+erastour<-taylorsongs[taylorsongs[,"erastour"]==TRUE,]
+
+tayloralbum<-taylorsongs[taylorsongs[,"album_name"]=="Taylor Swift",]
+fearlessalbum<-taylorsongs[taylorsongs[,"album_name"]=="Fearless",]
+speaknowalbum<-taylorsongs[taylorsongs[,"album_name"]=="Speak Now",]
+redalbum<-taylorsongs[taylorsongs[,"album_name"]=="Red",]
+X1989album<-taylorsongs[taylorsongs[,"album_name"]=="1989",]
+repalbum<-taylorsongs[taylorsongs[,"album_name"]=="reputation",]
+loveralbum<-taylorsongs[taylorsongs[,"album_name"]=="Lover",]
+folklorealbum<-taylorsongs[taylorsongs[,"album_name"]=="folklore",]
+evermorealbum<-taylorsongs[taylorsongs[,"album_name"]=="evermore",]
+midnightsalbum<-taylorsongs[taylorsongs[,"album_name"]=="Midnights",]
+poetsalbum<-taylorsongs[taylorsongs[,"album_name"]=="POETS",]
+```
+
+# Introduction
+
+Taylor Swift, an American singer-songwriter, is one of the most popular and best-selling music artists of the 21st century. She is known for her autobiographical songwriting and her artistic versatility, especially her genre-crossing between country, pop, and indie/folk. So far, she has released eleven studio albums: *Taylor Swift*, *Fearless*, *Speak Now*, *Red*, *1989*, *reputation*, *Lover*, *folklore*, *evermore*, *Midnights*, and *THE TORTURED POETS DEPARTMENT*. This project will explore the evolution and experimentation of her songs as well as her ascent to global fame. 
+
+This project is divided into two main parts: 1. Swift's song growth and experimentation and 2. Swift's commercial success and global reach. The first section will explore how Swift's music has changed over time. The second section will pivot to her commercial success and the structure and evolution of her tours. 
+
+## Notes
+
+In the following data visualizations, Swift's eleventh studio album, *THE TORTURED POETS DEPARTMENT* will be referred to as *POETS*.
+
+# Part I: Song Growth and Experimentation
+## 1. Heatmap of Song Count by Key and Album
+```{r, echo=FALSE}
+#PLOTLY
+widedf<-taylorsongs %>% 
+  select(album_name, key_name) %>% 
+  group_by(album_name,key_name) %>% 
+  summarize(count=n()) %>% 
+  pivot_wider(names_from = key_name, values_from = count) %>% 
+  ungroup %>% 
+  select(-album_name)
+
+widedf[is.na(widedf)] <- 0
+taylormatrix<-t(data.matrix(widedf))
+colnames(taylormatrix)<- c("Taylor Swift","Fearless","Speak Now","Red","1989","reputation","Lover","folklore","evermore","Midnights","POETS")
+
+plot_ly(
+    x = colnames(taylormatrix), y = rownames(taylormatrix),
+    z = taylormatrix, type = "heatmap",
+    colorscale=list(list(0,"#ffffff"),list(1, "#006396")),
+    colorbar=list(title='Count of Songs')) %>% 
+  hide_colorbar() %>% 
+  layout(title = "Taylor Swift's Songs are Written in a Wide Range of Keys",
+         xaxis = list(title = 'Album'), 
+         yaxis = list(title = 'Key Name')) %>% 
+  add_trace(
+    hovertemplate = paste('<b>Album</b>: %{x}',
+                        '<br><b>Key</b>: %{y}',
+                        '<br><b>Count</b>: %{z}'))
+```
+
+The above heatmap shows the frequency of songs in each key for each of Swift's albums. Her albums cover 12 different keys, showing her comfort writing in a wide range of keys. Throughout her career, she increasingly writes in the key of C, one of the most popular keys in pop music. The albums with the most songs written in C are her albums known for their pop style, beginning with *Red* (her first album with distinct pop songs) all the way up to *THE TORTURED POETS DEPARTMENT* (with a dip in the number of songs written in C for her more indie/folk style albums, *folklore* and *evermore*).This visualization shows how Swift has experimented with writing in a variety of keys throughout her career. 
+
+## 2. Histogram of Length of Songs by Album 
+```{r, fig.width=10, fig.height=10, echo = FALSE}
+include_app("https://kiraechung.shinyapps.io/LengthApp/")
+```
+
+In this interactive histogram, we can see how Swift's songwriting has changed in terms of length of her songs. Using this app, we can compare the length of songs on two different albums by either duration in seconds or number of words. When comparing *Taylor Swift* and *THE TORTURED POETS DEPARTMENT*, there is a clear difference in the range of lengths of the songs; *THE TORTURED POETS DEPARTMENT* has a range of durations about double that of her debut album, *Taylor Swift* and even includes her shortest song ever (in duration).
+
+## 3. Bar Graph of Explicit Songs By Album
+```{r, echo=FALSE}
+plot4<-taylorsongs %>% 
+  select(album_name, explicit) %>% 
+  group_by(album_name) %>% 
+  summarize(expprop=sum(explicit/n())) %>% 
+  ggplot(aes(x=album_name, y=expprop))+
+  geom_bar(stat="identity", fill=albumcolors)+
+  theme_bw()+
+  scale_y_continuous(labels=percent, limits=c(0,1))+
+  theme(axis.text.x = element_text(angle = -35, vjust =0.5, hjust=0),
+        panel.grid.major.x = element_blank(),
+        panel.grid.minor.x = element_blank())+
+  geom_label(aes(label=percent(expprop)))+
+  labs(title="The Language of Taylor Swift's Songs Matures over Time",
+       x="Album",
+       y="Percentage of Explicit Songs")
+plot4
+```
+
+Swift's music matures with her audience. Using data from Spotify, this bar plot shows the percentages of songs in each album that are labeled explicit. Over her career, her music has matured in language. The explicit songs on *Red* are the 10 minute version of "All Too Well" and "I Bet You Think About Me", which were not included on the original release (but were theoretically written at the same time as the songs on the original version of *Red*) and was released in 2021 on *Red (Taylor's Version)*. None of the other re-releases of her first six albums has explicit songs. Beginning with folklore, which was released in 2020, her albums have started to include more mature language. On *Midnights*, released in 2022, nearly 40% of the songs were labeled explicit.
+
+## 4. Bar Graph of Unique Words by Album
+```{r, echo=FALSE}
+wordiness<-taylorsongs %>% 
+  select(album_name, lyrics) %>% 
+  unnest("lyrics") %>% 
+  select(album_name, lyric) %>% 
+  unnest_tokens(output=word, input=lyric, token="words") %>% 
+  group_by(album_name) %>% 
+  count(word) %>% 
+  count(album_name) #counts the count of words, so counts unique words
+album_length<-taylorsongs %>%
+  select(album_name, duration_ms) %>% 
+  group_by(album_name) %>% 
+  summarize(album_duration_m=sum(duration_ms)/1000/60)
+wordiness$wordrate<-(wordiness$n)/album_length$album_duration_m #unique words per minute in the album
+
+plot5<-wordiness %>% 
+  ggplot(aes(x=album_name))+
+  geom_bar(stat="identity",aes(y=wordrate), fill=albumcolors)+
+  geom_segment(aes(x = 1, y = 13, xend = 5.3, yend = 17), arrow = arrow()) +
+  theme_bw()+
+  geom_label(aes(label=round(wordrate,2),y=wordrate))+
+  theme(axis.text.x = element_text(angle = -25, vjust =0.5, hjust=0),
+        panel.grid.major.x = element_blank())+
+  labs(title="Taylor Swift's Songs Use a Wider Vocabulary over Time",
+       x="Album",
+       y="Average Unique Words per Minute")
+plot5
+```
+
+The above bar plot showcases Swift's growth as an artist, especially as a songwriter. Over the course of her career, Swift has become known as a prolific songwriter, even naming her most recent album *THE TORTURED POETS DEPARTMENT*. Her two pandemic-era albums, *folklore* and *evermore*, showcased her songwriting skills against stripped back instrumentals. However, even her pop albums were known for their lyricism. The bar plot shows the "wordiness" of Swift's albums by displaying the number of unique words per minute of the album's duration. Beginning with *1989* and *reputation*, there is a large jump in the average of unique words per minute, which is especially notable because of pop lyrics' general tendency to be more repetitive.
+
+
+# Part II: Commercial Success and Tour
+## 5. Bar Graph of First Week Sales by Album
+```{r, echo=FALSE}
+knitr::include_graphics("salesanimation.gif")
+```
+
+Swift's popularity has increased dramatically throughout her career. Her first five albums' first week sales kept increasing with every release, as shown in this animation. Each of the new bars keeps the previous album's in perspective. From this visualization, it is clear how her popularity grew throughout the first decade or so (*Taylor Swift* in 2008 to *reputation* in 2017) of her career. *folklore* and *evermore* were both "surprise" albums, so they didn't have the same marketing rollout, which might explain why their first week sales numbers are relatively low compared to previous albums. The additions of the *Midnights* and (especially) *THE TORTURED POETS DEPARTMENT* bars puts her extreme growth in popularity in perspective, shrinking the numbers from her previous albums and showing a new, doubled, high of first week sales with the release of *THE TORTURED POETS DEPARTMENT*. The dramatic increase in first week sales with *Midnights* and *THE TORTURED POETS DEPARTMENT* reflects her growing popularity and fame, even 15 years into her career.
+
+## 6. Comparative Boxplot of Setlist and Album Tempos
+```{r, fig.width=10, echo=FALSE}
+taylorsongs$full<-"Full Album"
+erastour$full<-"Eras Tour Setlist"
+
+fullanderas<-rbind(taylorsongs,erastour)
+fullanderas<-fullanderas[fullanderas$album_name!="Taylor Swift",]
+
+plot1a<-ggplot(data=fullanderas, aes(y=tempo))+
+  geom_boxplot(aes(x=album_name, fill=full), position="dodge")+
+  theme_bw()+
+  scale_fill_manual(values=c("Full Album"="darkred","Eras Tour Setlist"="lightblue"))+
+  theme(axis.text.x = element_text(angle = -35, vjust =0.5, hjust=0),
+        panel.grid.major.x=element_blank(),
+        panel.grid.minor.x=element_blank())+
+  labs(subtitle="The Distribution of Tempos for Each Album",
+       x="Album",
+       y="Tempo")+
+  theme(legend.title = element_blank())
+
+mediantempo1<-taylorsongs %>% 
+  group_by(album_name) %>% 
+  summarize(median=median(tempo)) %>% 
+  slice(-1)
+  
+mediantempo2<-erastour %>% 
+  group_by(album_name) %>% 
+  summarize(median=median(tempo))
+
+mediantempodif<-data.frame(Album=mediantempo1$album_name, Difference=mediantempo2$median-mediantempo1$median)
+mediantempodif$fill<-ifelse(mediantempodif$Difference>0, "blue", "red")
+
+plot1b<-ggplot(mediantempodif, aes(x=Album, y=Difference))+
+  stat_identity(geom="bar", fill=mediantempodif$fill)+
+  theme_bw()+
+  theme(axis.text.x = element_text(angle = -35, vjust =0.5, hjust=0),
+        panel.grid.major.x=element_blank(),
+        panel.grid.minor.x=element_blank())+
+  labs(subtitle="A closer look at the difference in median tempo",
+       x="Album",
+       y="Difference in Tempo")+
+  geom_label(aes(label=round(Difference,2)), position = position_stack(vjust = 0.5), size=3)
+
+plot1a+
+  plot1b+
+  plot_annotation(
+    title="Songs in the Eras Tour Setlist Are Faster than Album Songs")
+```
+
+Moving on to Swift's tours, we will first examine the Eras Tour, her most recent and biggest tour yet, with a setlist representing 10 different albums every night.
+
+The above visualizations show that songs chosen for the Eras Tour setlist tend to be faster in tempo than songs from the album they are selected from. This makes sense because songs performed live in concert for large stadium audiences are generally more upbeat or energetic, so the setlist is less likely to be composed mostly of slower ballads. The Eras Tour was divided up into different "acts" representing her different albums, each with select songs from that album. The "setlist" or "setlist songs" for an album are the songs in the Eras Tour setlist for that album's act.
+
+The visualization on the left shows the distributions of setlist songs and album songs for each album, while the visualization on the right shows the difference in median tempo for the setlist and album songs for each album. For seven out of the ten eras, the songs in their section of the Eras Tour setlist have a faster median tempo than the median tempo of the album songs.
+
+## 7. Treemap of Songs on Taylor Swift Tour Setlists by Album
+```{r, fig.height=10, fig.width=20, echo=FALSE}
+p3a<-fearlesstour %>% 
+  group_by(album_name) %>% 
+  summarize(count=n()) %>% 
+  ggplot(aes(area=count, fill=album_name, 
+             label=paste(album_name,percent(count/sum(count)), sep="\n")))+
+  geom_treemap(show.legend=TRUE)+
+  geom_treemap_text(color="white", place="center",size=15)+
+  scale_colour_manual(values = albumcolors,
+    aesthetics = c("fill"), limits = names(albumcolors))+
+  theme(legend.position="none")+
+  labs(title="Fearless Tour", fill="Album")
+p3b<-speaknowtour %>% 
+  group_by(album_name) %>% 
+  summarize(count=n()) %>% 
+  ggplot(aes(area=count, fill=album_name, 
+             label=paste(album_name,percent(count/sum(count)), sep="\n")))+
+  geom_treemap(show.legend=TRUE)+
+  geom_treemap_text(color="white", place="center",size=15)+
+  scale_colour_manual(values = albumcolors,
+    aesthetics = c("fill"), limits = names(albumcolors))+
+  theme(legend.position="none")+
+  labs(title="Speak Now Tour", fill="Album")
+p3c<-redtour %>% 
+  group_by(album_name) %>% 
+  summarize(count=n()) %>% 
+  ggplot(aes(area=count, fill=album_name, 
+             label=paste(album_name,percent(count/sum(count)), sep="\n")))+
+  geom_treemap(show.legend=TRUE)+
+  geom_treemap_text(color="white", place="center",size=15)+
+  scale_colour_manual(values = albumcolors,
+    aesthetics = c("fill"), limits = names(albumcolors))+
+  theme(legend.position="none")+
+  labs(title="Red Tour", fill="Album")
+p3d<-X1989tour %>% 
+  group_by(album_name) %>% 
+  summarize(count=n()) %>% 
+  ggplot(aes(area=count, fill=album_name, 
+             label=paste(album_name,percent(count/sum(count)), sep="\n")))+
+  geom_treemap(show.legend=TRUE)+
+  geom_treemap_text(color="white", place="center",size=15)+
+  scale_colour_manual(values = albumcolors,
+    aesthetics = c("fill"), limits = names(albumcolors))+
+  theme(legend.position="none")+
+  labs(title="1989 Tour", fill="Album")
+p3e<-reptour %>% 
+  group_by(album_name) %>% 
+  summarize(count=n()) %>% 
+  ggplot(aes(area=count, fill=album_name, 
+             label=paste(album_name,percent(count/sum(count)), sep="\n")))+
+  geom_treemap(show.legend=TRUE)+
+  geom_treemap_text(color="white", place="center",size=15)+
+  scale_colour_manual(values = albumcolors,
+    aesthetics = c("fill"), limits = names(albumcolors))+
+  theme(legend.position="none")+
+  labs(title="Reputation Tour", fill="Album")
+p3f<-erastour %>% 
+  group_by(album_name) %>% 
+  summarize(count=n()) %>% 
+  ggplot(aes(area=count, fill=album_name, 
+             label=paste(album_name,percent(count/sum(count)), sep="\n")))+
+  geom_treemap(show.legend=TRUE)+
+  geom_treemap_text(color="white", place="center",size=15)+
+  scale_colour_manual(aesthetics = c("fill"), drop=F, values = albumcolors)+
+  theme(legend.position="none")+
+  labs(title="Eras Tour", fill="Album")
+
+((p3a+p3b+p3c)/(p3d+p3e+p3f))+plot_layout(guides = "collect")+ 
+  plot_annotation(title ="Songs from Each Album in Each Tour")
+
+```
+
+Swift's tours have evolved over time, with her most recent tour, the Eras Tour, similar to a "greatest hits" tour, with songs from her 10 most recent albums (her debut album *Taylor Swift* was not included in the regular setlist). The treemaps above show the distribution of tour setlists' songs among different albums. 
+
+The Fearless, Speak Now, Red, 1989, and Reputation tours were dedicated to touring a specific album, which shows in the distribution of songs for those tours. The album the tour was dedicated to takes up the majority of the setlist. *1989*, one of her most popular albums and her first "officially" pop album, takes up 82% of the setlist for the 1989 Tour. It's also interesting to note that even as she tours different albums, she still includes songs, generally the most popular singles, from her old albums.
+
+On the other hand, the Eras Tour was devoted to her entire discography, not just a single album. Between the Reputation Tour and the Eras Tour, Swift released four albums, *Lover*, *folklore*, *evermore*, and *Midnights*. She also released *THE TORTURED POETS DEPARTMENT* during the Eras Tour and added it to the setlist as well. These five albums make up a majority of the setlist, but there is still 36% of the setlist allocated for *Fearless*, *Speak Now*, *Red*, *1989*, and *reputation*. The Eras Tour treemap is distinct from the others because the boxes within are a more similar size. We can clearly see how the setlist space is more evenly divided up between albums compared to the previous tours dedicated to performing a specific album.
+
+
+## 8. Shows by Country and Tour
+```{r, fig.width=10, fig.height=10, echo = FALSE}
+include_app("https://kiraechung.shinyapps.io/showsApp/")
+```
+Last, we will explore how Taylor Swift's global reach has expanded over the years through her tour stops. The above visualization can be adjusted to show the locations of her shows from different tours, and the darkness of the country color represents the number of shows that took place there. As you check the boxes for the tour, more and more countries on the map are filled in, showing how she started touring more countries over the years. The United States, as Swift's home country, always has the most shows. Throughout her career, Swift has toured 27 countries and in every continent except Africa and Antarctica. Even outside of the US, her popularity continues to grow, as shown by this chloropleth of number of shows.
+
+# Conclusion
+
+Throughout this project, we've explored the evolution of Taylor Swift over the past seventeen years. First, we examined how she's written songs in a wide variety of keys and for a wide range of lengths, measured in both time and words. We also took a look at how her songs matured with her, including more songs labeled explicit over time. Over her career, she used more and more unique words in albums, showing her widening vocabulary and how her songwriting grew.
+
+In the second section, we saw how her commercial success has grown drastically, with her first five albums and especially recently with her two most recent albums. We then broke down her tours, examining how the songs chosen for the Eras Tour setlist are generally faster songs and the composition of setlists of songs from different albums. Last, we explored how her global popularity has increased with every tour by mapping the number of shows by country. This project showcases her evolution as a songwriter and musical artist in the 21st century.
+
+
+
